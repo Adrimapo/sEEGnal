@@ -1,0 +1,45 @@
+{
+ "detector": "eog_rules",
+ "description": "EOG amplitude rule on the frontal mean (Fp1, Fpz, Fp2) band-passed to 0.5-2 Hz: |x| > k x std, samples above it turned into events; final configuration of the pooled 5-fold CV (no training).",
+ "signal": {
+  "band_hz": [
+   0.5,
+   2.0
+  ],
+  "filter": "butter",
+  "filter_order": 4
+ },
+ "threshold": {
+  "scale": "std",
+  "k": 6.5
+ },
+ "events": {
+  "conversion": "region",
+  "pad_s": 0.0,
+  "merge_gap_s": 0.5,
+  "min_duration_s": 0.2,
+  "shift_s": 0.0
+ },
+ "provenance": {
+  "round": "2026-11-09-extended",
+  "trial_algorithm": "rules_v2",
+  "trial_folder": "RESULTS_ROOT/2026-11-09-extended/EOG/rules_v2/",
+  "summary": "RESULTS_ROOT/2026-11-09-extended/EOG/SUMMARY.md",
+  "source": "RESULTS_ROOT/2026-11-09-extended/EOG/rules_v2/cv_metrics.json",
+  "source_key": "final_choice",
+  "final_choice": {
+   "conversion": "region",
+   "filter_method": "butter",
+   "k": 6.5,
+   "merge_gap_s": 0.5,
+   "min_duration_s": 0.2,
+   "pad_s": 0.0,
+   "scale": "std"
+  },
+  "selection": "pooled 5-fold CV over the 307 pool recordings, 1820 candidates; final = best precision score on the whole pool; then run once on the 71 test recordings",
+  "oof_precision_score": 0.1821,
+  "test_precision_score": 0.2128,
+  "test_precision_at_0.5_s": 0.1695,
+  "test_recall_at_0.5_s": 0.0833
+ }
+}

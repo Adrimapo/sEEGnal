@@ -1,0 +1,55 @@
+{
+ "detector": "eog_ica_rule",
+ "description": "3-channel extended-infomax ICA fitted on each recording, the most super-Gaussian component removed, then the EOG amplitude rule on the frontal mean; final configuration of the pooled 5-fold CV (no training).",
+ "signal": {
+  "band_hz": [
+   0.5,
+   2.0
+  ],
+  "filter": "butter",
+  "filter_order": 4
+ },
+ "threshold": {
+  "scale": "std",
+  "k": 6
+ },
+ "events": {
+  "conversion": "hysteresis",
+  "low_ratio": 0.7,
+  "pad_s": 0.1,
+  "merge_gap_s": 0.5,
+  "min_duration_s": 0.0,
+  "shift_s": -0.15
+ },
+ "ica": {
+  "fit_seconds": 150.0,
+  "random_state": 97,
+  "max_iter": 500,
+  "criterion": "kurtosis"
+ },
+ "provenance": {
+  "round": "2026-11-09-extended",
+  "trial_algorithm": "ica_rule",
+  "trial_folder": "RESULTS_ROOT/2026-11-09-extended/EOG/ica_rule/",
+  "summary": "RESULTS_ROOT/2026-11-09-extended/EOG/SUMMARY.md",
+  "source": "RESULTS_ROOT/2026-11-09-extended/EOG/ica_rule/cv_metrics.json",
+  "source_key": "final_choice",
+  "final_choice": {
+   "conversion": "hysteresis",
+   "criterion": "kurtosis",
+   "filter_method": "butter",
+   "fit_seconds": 150.0,
+   "k": 6,
+   "low_ratio": 0.7,
+   "merge_gap_s": 0.5,
+   "pad_s": 0.1,
+   "scale": "std",
+   "shift_s": -0.15
+  },
+  "selection": "pooled 5-fold CV over the 307 pool recordings, 5460 candidates; final = best precision score on the whole pool; then run once on the 71 test recordings",
+  "oof_precision_score": 0.1792,
+  "test_precision_score": 0.1868,
+  "test_precision_at_0.5_s": 0.1552,
+  "test_recall_at_0.5_s": 0.075
+ }
+}

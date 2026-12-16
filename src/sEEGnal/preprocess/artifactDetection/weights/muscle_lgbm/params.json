@@ -1,0 +1,166 @@
+{
+ "detector": "muscle_lgbm",
+ "description": "Muscle LightGBM on 2 s / 0.5 s windows, mean window probability of the 5 fold models of the pooled 5-fold CV; post-processing chosen on the pooled out-of-fold probabilities.",
+ "sfreq": 500.0,
+ "channels": [
+  "Fp1",
+  "Fp2",
+  "F7",
+  "F3",
+  "Fz",
+  "F4",
+  "F8",
+  "FC5",
+  "FC1",
+  "FC2",
+  "FC6",
+  "T7",
+  "C3",
+  "C4",
+  "T8",
+  "CP5",
+  "CP1",
+  "CP2",
+  "CP6",
+  "P7",
+  "P3",
+  "Pz",
+  "P4",
+  "P8",
+  "POz",
+  "O1",
+  "O2",
+  "AF7",
+  "AF3",
+  "AF4",
+  "AF8",
+  "F5",
+  "F1",
+  "F2",
+  "F6",
+  "FC3",
+  "FCz",
+  "FC4",
+  "C5",
+  "C1",
+  "C2",
+  "C6",
+  "CP3",
+  "CP4",
+  "P5",
+  "P1",
+  "P2",
+  "P6",
+  "PO3",
+  "PO4",
+  "FT7",
+  "FT8",
+  "TP7",
+  "TP8",
+  "PO7",
+  "PO8"
+ ],
+ "features": {
+  "window_samples": 1000,
+  "hop_samples": 250,
+  "feature_set": "full",
+  "normalisation": "rec",
+  "bands": [
+   [
+    1.0,
+    4.0
+   ],
+   [
+    4.0,
+    8.0
+   ],
+   [
+    8.0,
+    13.0
+   ],
+   [
+    13.0,
+    30.0
+   ],
+   [
+    30.0,
+    45.0
+   ],
+   [
+    45.0,
+    100.0
+   ],
+   [
+    110.0,
+    145.0
+   ]
+  ],
+  "rule_band": [
+   110.0,
+   145.0
+  ],
+  "n_features": 422
+ },
+ "postprocessing": {
+  "smooth": 1,
+  "threshold": 0.7,
+  "cover": "centre",
+  "low_ratio": 0.75,
+  "gap": 0.25,
+  "min_len": 0.6
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "file": "fold0.txt.gz",
+   "n_trees": 228,
+   "source": "~/eeg_data/trials_work/muscle/extended/lgbm/fold0/model.pkl",
+   "source_sha256": "848c6f205bee09fe84205786bd0069c6a14a1ee7bbbb023e8d759d0d0159240e"
+  },
+  {
+   "fold": 1,
+   "file": "fold1.txt.gz",
+   "n_trees": 99,
+   "source": "~/eeg_data/trials_work/muscle/extended/lgbm/fold1/model.pkl",
+   "source_sha256": "50c678140822401bb01d24de2ba32bd679ca298aeded1243ca1334be25debca4"
+  },
+  {
+   "fold": 2,
+   "file": "fold2.txt.gz",
+   "n_trees": 141,
+   "source": "~/eeg_data/trials_work/muscle/extended/lgbm/fold2/model.pkl",
+   "source_sha256": "cfa9f7b40ae06c09f2c67521bbc8b80881eeb73b48c012098409a7b661f00c29"
+  },
+  {
+   "fold": 3,
+   "file": "fold3.txt.gz",
+   "n_trees": 130,
+   "source": "~/eeg_data/trials_work/muscle/extended/lgbm/fold3/model.pkl",
+   "source_sha256": "ef1d9f9bfb9440c7e994025dfb9362de068ff89a299274faee301f6a6337ba0d"
+  },
+  {
+   "fold": 4,
+   "file": "fold4.txt.gz",
+   "n_trees": 549,
+   "source": "~/eeg_data/trials_work/muscle/extended/lgbm/fold4/model.pkl",
+   "source_sha256": "a7453c3909dd3b8cb52d70fcedab2d31c3ab7a2912066c447a59a5e77f63ee77"
+  }
+ ],
+ "provenance": {
+  "round": "2026-11-09-extended",
+  "trial_folder": "RESULTS_ROOT/2026-11-09-extended/muscle/lgbm/",
+  "summary": "RESULTS_ROOT/2026-11-09-extended/muscle/SUMMARY.md",
+  "work_folder": "~/eeg_data/trials_work/muscle/extended/lgbm/",
+  "final_selection": "~/eeg_data/trials_work/muscle/extended/lgbm/final_selection.json",
+  "pooled_out_of_fold_precision_score_at_setting": 0.707765396606626,
+  "model": {
+   "boosting_type": "gbdt",
+   "class_weight": "balanced",
+   "learning_rate": 0.05,
+   "num_leaves": 63,
+   "objective": "binary",
+   "early_stopping": "average precision on the validation fold, patience 100"
+  },
+  "lightgbm": "4.7.0"
+ }
+}

@@ -51,7 +51,10 @@ dependencies = [
     "h5io>=0.2.5,<1",
     "nibabel>=5.3.3,<6",
     "pybv>=0.7.5,<0.8",
-    "pooch>=1.5,<2"
+    "pooch>=1.5,<2",
+    "torch>=2.13,<3",
+    "lightgbm>=4.7,<5",
+    "aeon>=1.6,<1.7"
 ]
 
 [project.urls]

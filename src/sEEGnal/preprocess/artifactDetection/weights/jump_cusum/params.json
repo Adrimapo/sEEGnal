@@ -1,0 +1,52 @@
+{
+  "detector": "jump_cusum",
+  "trial_algorithm": "jump_cusum_v2",
+  "description": "two-sided CUSUM of the standardised derivative; an epoch (50 ms) is a hit when the number of channels above K is within [min_channels, max_channels] and the focal gate (sliding-RMS channel-dominance ratio) is above R within +-gate epochs; hits are grown to the runs of that ratio above L (10 ms frames)",
+  "sfreq": 500.0,
+  "epoch_samples": 25,
+  "frame_samples": 5,
+  "cusum": {
+    "k": 3.0,
+    "K": 40.0,
+    "min_channels": 1,
+    "max_channels": 1
+  },
+  "statistic": {
+    "band_hz": [
+      4.0,
+      12.0
+    ],
+    "window_samples": 10,
+    "stat": "rms"
+  },
+  "gate": {
+    "R": 7.5,
+    "epochs": 3
+  },
+  "extent": {
+    "L": 8.5,
+    "pad_s": 0.125,
+    "reach_s": 0.15,
+    "fallback_width_s": 0.25
+  },
+  "final_config": {
+    "variant": "cusum_k3_broad",
+    "K": 40.0,
+    "m": 1,
+    "M": 1,
+    "w": 0.25,
+    "gate": "replica_slidingrms20_4-12",
+    "R": 7.5,
+    "extent": "replica_slidingrms20_4-12",
+    "L": 8.5,
+    "pad": 0.125,
+    "reach": 0.15
+  },
+  "provenance": {
+    "trial_round": "2026-11-09-extended",
+    "trial_folder": "RESULTS_ROOT/2026-11-09-extended/jump/jump_cusum_v2",
+    "source": "RESULTS_ROOT/2026-11-09-extended/jump/jump_cusum_v2/cv_metrics.json [\"final_config\"]",
+    "source_sha256": "6315dae49e7ac78d6cc76797e265e661aa27c7d212fc08d57fcd61fc6bf4fc02",
+    "selection": "pooled 5-fold CV on 307 recordings (train + val), best valid precision score on the pool"
+  }
+}

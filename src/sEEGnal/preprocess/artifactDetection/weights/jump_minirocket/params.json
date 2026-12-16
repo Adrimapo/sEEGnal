@@ -1,0 +1,111 @@
+{
+  "detector": "jump_minirocket",
+  "trial_algorithm": "minirocket",
+  "description": "per 50 ms frame, 1 s windows of the 3 leading 5-10 Hz channels, the mean |x| and the leading broadband channel; aeon MiniRocket + StandardScaler + L2 logistic regression; mean probability of the five fold models; threshold, gap filling and channel-spread veto",
+  "design": {
+    "sfreq": 500.0,
+    "band_hz": [
+      5.0,
+      10.0
+    ],
+    "decim": 5,
+    "hop_s": 0.05,
+    "window_s": 1.0,
+    "select_s": 0.25,
+    "top_k": 3
+  },
+  "minirocket": {
+    "n_kernels": 10000,
+    "max_dilations_per_kernel": 32,
+    "n_features": 9996
+  },
+  "members": [
+    {
+      "fold": 0,
+      "C": 0.0003,
+      "file": "fold0.npz",
+      "seed": 0,
+      "n_train_windows": 23517,
+      "n_positive_windows": 7839,
+      "lbfgs_iterations": 110,
+      "source": "~/eeg_data/trials_work/jump/extended/minirocket/runs/fold0/model.pkl",
+      "source_sha256": "f12d7c0a7c05ebe26c91e209f81b65056406a4573ba6c9252f031ba64540246b"
+    },
+    {
+      "fold": 1,
+      "C": 0.0001,
+      "file": "fold1.npz",
+      "seed": 1,
+      "n_train_windows": 22590,
+      "n_positive_windows": 7530,
+      "lbfgs_iterations": 76,
+      "source": "~/eeg_data/trials_work/jump/extended/minirocket/runs/fold1/model.pkl",
+      "source_sha256": "79c1637d598905eaba1290b221c0b7fb86718e1d33c5bd576abc41fde07761eb"
+    },
+    {
+      "fold": 2,
+      "C": 0.001,
+      "file": "fold2.npz",
+      "seed": 2,
+      "n_train_windows": 24000,
+      "n_positive_windows": 8000,
+      "lbfgs_iterations": 144,
+      "source": "~/eeg_data/trials_work/jump/extended/minirocket/runs/fold2/model.pkl",
+      "source_sha256": "07495999768d52329abb0f7aa7342e6f8da349e2d5ddbe824e2b0be2a297f462"
+    },
+    {
+      "fold": 3,
+      "C": 0.001,
+      "file": "fold3.npz",
+      "seed": 3,
+      "n_train_windows": 24000,
+      "n_positive_windows": 8000,
+      "lbfgs_iterations": 142,
+      "source": "~/eeg_data/trials_work/jump/extended/minirocket/runs/fold3/model.pkl",
+      "source_sha256": "cf59b0f90b706446de5d1d6e3e2d71525217af1b2a96bd8044ca2722f6c3d22c"
+    },
+    {
+      "fold": 4,
+      "C": 0.001,
+      "file": "fold4.npz",
+      "seed": 4,
+      "n_train_windows": 24000,
+      "n_positive_windows": 8000,
+      "lbfgs_iterations": 141,
+      "source": "~/eeg_data/trials_work/jump/extended/minirocket/runs/fold4/model.pkl",
+      "source_sha256": "df33ce15690fbdbe720a965880eb78aa752e869df6344c1ac160c073c09641fb"
+    }
+  ],
+  "postprocessing": {
+    "threshold": 0.95,
+    "min_len_s": 0.0,
+    "dilation_s": 0.0,
+    "max_spread": 0.8,
+    "gap_s": 0.1
+  },
+  "chunk": 2000,
+  "npz_keys": {
+    "n_channels_per_combination, channel_indices, dilations, n_features_per_dilation, biases": "aeon 1.6.0 MiniRocket.parameters (its fitted state), in that order",
+    "scaler_mean, scaler_scale": "sklearn StandardScaler mean_ and scale_",
+    "coef, intercept": "sklearn LogisticRegression coef_ and intercept_ of the member's C (classes [False, True])"
+  },
+  "versions": {
+    "aeon": "1.6.0",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.3",
+    "numba": "0.63.1",
+    "scipy": "1.16.2"
+  },
+  "provenance": {
+    "trial_round": "2026-11-09-extended",
+    "trial_folder": "RESULTS_ROOT/2026-11-09-extended/jump/minirocket",
+    "design_notes": [
+      "RESULTS_ROOT/2026-11-09-extended/jump/minirocket/tuning.md",
+      "RESULTS_ROOT/2026-11-09-extended/jump/SUMMARY.md"
+    ],
+    "postprocessing_source": "~/eeg_data/trials_work/jump/extended/minirocket/runs/oof_choice.json [\"selected\"]",
+    "postprocessing_source_sha256": "1341bf8d6a679706c170119ee1f150363a8eecb5475a96843ed004998f18d4da",
+    "selection": "fold models: C per fold on its validation fold; post-processing on the pooled out-of-fold probabilities (out-of-fold precision score 0.614)",
+    "self_check": "probabilities bitwise equal to the pickled models on 1500 windows of sub-0310_ses-0_task-2EC_run-1 and 256 random windows"
+  }
+}
