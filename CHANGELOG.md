@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   annotations. The detectors' trained weights are distributed separately and
   found through `weights_dir` or `$SEEGNAL_ARTIFACT_WEIGHTS`.
 
+### Changed
+
+- `bids_tools.read_channels` falls back to the recording's own
+  `channels.tsv` when there are no derivatives, and `qc_tools` skips its
+  ICA-only plots on the artifactDetection path.
+
 ## [4.1.1] - 2026-11-27
 
 ### Added

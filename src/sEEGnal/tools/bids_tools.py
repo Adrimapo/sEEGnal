@@ -71,6 +71,7 @@ import inspect
 import pandas
 import json
 import os
+import warnings
 
 import mne
 import h5py
@@ -324,6 +325,12 @@ def read_channels(config, BIDS):
 
     # Builds the path to the file.
     tsv_file = build_derivatives_path(BIDS, 'preprocess', 'channels.tsv')
+
+    # No derivatives yet (bad channel detection not run): use the recording's own channels.tsv.
+    if not tsv_file.exists():
+        tsv_file = BIDS.copy().update(suffix='channels', extension='.tsv').fpath
+        warnings.warn(f'No derivatives channels.tsv for {BIDS.basename}; using {tsv_file.name} (no bad channel '
+                      'detection results)')
 
     # Loads the derivative data pieces.
     channels = tsv.read_tsv(tsv_file, ismatrix=False)

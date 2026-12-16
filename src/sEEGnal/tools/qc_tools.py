@@ -432,11 +432,14 @@ def artifact_qc(config, BIDS):
         BIDS path identifying the recording to process.
     """
 
-    # Check whether the occipital power spectrum looks correct
-    plot_occipital_power_spectrum(config, BIDS)
+    # These plots need the ICA derivative, written only by the ICA path.
+    if not config.get('artifactDetection', {}).get('enabled'):
 
-    # Plot components classification
-    plot_components_type(config, BIDS)
+        # Check whether the occipital power spectrum looks correct
+        plot_occipital_power_spectrum(config, BIDS)
+
+        # Plot components classification
+        plot_components_type(config, BIDS)
 
     # Plot artifactual epochs
     plot_bad_epochs(config,BIDS)
