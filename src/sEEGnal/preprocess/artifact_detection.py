@@ -44,6 +44,7 @@ import sEEGnal.tools.bids_tools as bids
 import sEEGnal.tools.mne_tools as mne_tools
 import sEEGnal.preprocess.find_artifacts as find_artifacts
 from sEEGnal.io.read_bids_files import read_BIDS_files
+from sEEGnal.preprocess.artifactDetection.detectors import registry as artifact_tools_registry
 from sEEGnal.tools.qc_tools import artifact_qc
 
 # Set the output levels
@@ -106,9 +107,13 @@ def _combine_annotations(*annotation_groups):
 
 
 # Modules
-def artifact_detection(config, BIDS):
+def artifact_detection(config, BIDS, muscle=None, jump=None, eog=None):
     """
     Coordinate artifact detection, quality control and execution reporting.
+
+    ``config['artifactDetection']['enabled']`` chooses the ICA-based path (the
+    default) or the artifactDetection path. ``muscle``, ``jump`` and ``eog``
+    choose a detector for this call and imply the artifactDetection path.
 
     Parameters
     ----------
@@ -116,6 +121,12 @@ def artifact_detection(config, BIDS):
         Configuration parameters used by the processing workflow.
     BIDS : mne_bids.BIDSPath
         BIDS path identifying the recording to process.
+    muscle : str, optional
+        Muscle detector: 'tcn' (default) or 'lgbm'.
+    jump : str, optional
+        Electrode-jump detector: 'minirocket' (default) or 'cusum'.
+    eog : str, optional
+        Ocular detector: 'rules' (default) or 'ica_rule'.
 
     Returns
     -------
@@ -126,13 +137,17 @@ def artifact_detection(config, BIDS):
     # Add the subsystem flag
     config['subsystem'] = 'preprocess'
 
+    # Per-call detector choices (None: keep the configured one)
+    algorithms = {artifact: name for artifact, name in (('muscle', muscle), ('jump', jump), ('EOG', eog))
+                  if name is not None}
+
     # For EEG
     if BIDS.datatype == 'eeg':
 
         try:
 
             # Detect badchannels in the current recording
-            annotations = eeg_artifact_detection(config, BIDS)
+            annotations = eeg_artifact_detection(config, BIDS, algorithms=algorithms or None)
 
             # QC
             artifact_qc(config, BIDS)
@@ -174,7 +189,78 @@ def artifact_detection(config, BIDS):
     return results
 
 
-def eeg_artifact_detection(config, BIDS):
+def eeg_artifact_detection(config, BIDS, algorithms=None):
+    """
+    Run the ICA-based or the artifactDetection path and return its annotations.
+
+    Parameters
+    ----------
+    config : dict
+        Configuration parameters used by the processing workflow.
+    BIDS : mne_bids.BIDSPath
+        BIDS path identifying the recording to process.
+    algorithms : dict, optional
+        ``{artifact: algorithm}`` for this call; implies the artifactDetection path.
+
+    Returns
+    -------
+    annotations : mne.Annotations
+        Artifact annotations written for the recording.
+    """
+
+    if algorithms or config.get('artifactDetection', {}).get('enabled'):
+        return _eeg_artifact_detection_artifact_tools(config, BIDS, algorithms=algorithms)
+
+    return _eeg_artifact_detection_ica(config, BIDS)
+
+
+def detect_artifact_tools_annotations(config, BIDS, algorithms=None):
+    """
+    Run the chosen jump, EOG and muscle detectors on one recording without writing.
+
+    Parameters
+    ----------
+    config : dict
+        Configuration parameters used by the processing workflow.
+    BIDS : mne_bids.BIDSPath
+        BIDS path identifying the recording to process.
+    algorithms : dict, optional
+        ``{artifact: algorithm}`` overriding the configured detectors.
+
+    Returns
+    -------
+    annotations : mne.Annotations
+        Merged ``bad_jump``, ``bad_EOG`` and ``bad_muscle`` annotations.
+    """
+
+    chosen = artifact_tools_registry.resolve_algorithms(config, algorithms)
+    annotations = mne.Annotations(onset=[], duration=[], description=[])
+    for artifact in artifact_tools_registry.ARTIFACT_TYPES:
+        annotations = annotations.__add__(
+            artifact_tools_registry.detect_annotations(config, BIDS, artifact, chosen[artifact]))
+
+    return annotations
+
+
+def _eeg_artifact_detection_artifact_tools(config, BIDS, algorithms=None):
+    """
+    Detect the three artifact types and write them with the acquisition artifacts.
+
+    The annotations are written in a single ``bids.write_annotations`` call,
+    since that call replaces the whole TSV.
+    """
+
+    annotations = _combine_annotations(
+        detect_artifact_tools_annotations(config, BIDS, algorithms=algorithms),
+        _read_acquisition_artifacts(BIDS),
+    )
+
+    _ = bids.write_annotations(config, BIDS, annotations)
+
+    return annotations
+
+
+def _eeg_artifact_detection_ica(config, BIDS):
     """
     Run the complete artifact-detection sequence for an EEG recording.
 

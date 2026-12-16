@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added the `artifactDetection` configuration block, which selects an
+  alternate artifact-detection path that needs no ICA at inference (`enabled`,
+  default `false`; the ICA path is unchanged and stays the default). Two
+  detectors can be chosen per artifact type in `algorithms`, or per call with
+  `artifact_detection(config, BIDS, muscle=, jump=, eog=)`: muscle `tcn`
+  (default) or `lgbm`, jump `minirocket` (default) or `cusum`, EOG `rules`
+  (default) or `ica_rule`. Acquisition artifacts are kept in the written
+  annotations. The detectors' trained weights are distributed separately and
+  found through `weights_dir` or `$SEEGNAL_ARTIFACT_WEIGHTS`.
+
 ## [4.1.1] - 2026-11-27
 
 ### Added
